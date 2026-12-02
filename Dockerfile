@@ -6,7 +6,8 @@ FROM node:24-slim
 ARG DSH_VERSION=latest
 
 RUN apt-get update \
- && apt-get install -y --no-install-recommends ca-certificates curl python3 python3-pip python3-venv\
+ && apt-get install -y --no-install-recommends ca-certificates curl python3 python3-pip \
+    python3-venv build-essential cmake git pkg-config ccache \
  && rm -rf /var/lib/apt/lists/*
 
 RUN npm install -g "@deepseek-ai/dsh@${DSH_VERSION}" \
