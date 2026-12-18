@@ -23,6 +23,29 @@ if [ -d /etc/skel ]; then
 fi
 [ -f "${DSH_HOME}/.credentials.yaml" ] && chmod 600 "${DSH_HOME}/.credentials.yaml"
 
+# ── Plugin seed: dsh-searxng ──────────────────────────────────────────────
+# 'allow-version' only records an exact-version exemption in
+# profiles/web/compatibility.json; the install itself is a pnpm 'add' that
+# merges dependencies + bundles into the profile package.json. All of this
+# state lives under $DSH_HOME (the PVC) and cannot be baked into the image,
+# so run it every boot. Guarded on the dependency already being present, so
+# steady-state boots are a no-op. A failure here must never take down the
+# app itself → warn and continue.
+PLUGIN=dsh-searxng
+PLUGIN_VERSION=0.4.0
+if ! grep -q "\"$PLUGIN\"" "$DSH_HOME/profiles/web/package.json" 2>/dev/null; then
+  DSHV="$(dsh --version 2>/dev/null || true)"
+  if [ -n "$DSHV" ] \
+     && dsh plugin --profile web allow-version "$PLUGIN@$PLUGIN_VERSION" --dsh-version "$DSHV" --accept-risk \
+     && dsh plugin --profile web add "$PLUGIN@$PLUGIN_VERSION"; then
+    echo "entrypoint: seeded $PLUGIN@$PLUGIN_VERSION (exempted for DSH $DSHV)"
+  else
+    echo "entrypoint: WARN — could not seed $PLUGIN; continuing without it" >&2
+  fi
+fi
+
+
+
 # ── Webserver bind ──────────────────────────────────────────────────────────
 # dsh web now has a native --host that takes one concrete local interface IP
 # (wildcards rejected). Resolve it at RUNTIME from the real interfaces rather
