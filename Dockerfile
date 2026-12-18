@@ -44,9 +44,8 @@ ENV DSH_HOME=/data \
 
 # dsh uses its invoking directory as the default workspace root.
 WORKDIR /workspace
-USER node
 RUN mkdir -p /data /workspace && chown -R node:node /data /workspace
-
+USER node
 
 EXPOSE 3080
 
