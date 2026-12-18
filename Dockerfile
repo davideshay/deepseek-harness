@@ -14,6 +14,8 @@ RUN npm install -g "@deepseek-ai/dsh@${DSH_VERSION}" \
  && npm cache clean --force \
  && dsh --version
 
+RUN npx dsh-searxng setup --profile web --url https://searxng.shaytech.net
+
 # Preserve the base image's home dotfiles so the /home/node mount can
 # restore them onto a fresh volume (the mount hides the image's /home/node).
 RUN cp -a /home/node/. /etc/skel/
