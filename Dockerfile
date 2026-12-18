@@ -10,7 +10,7 @@ RUN apt-get update \
     python3-venv build-essential cmake git pkg-config ccache \
  && rm -rf /var/lib/apt/lists/*
 
-RUN npm install -g "@deepseek-ai/dsh@${DSH_VERSION}" \
+RUN npm install -g "@deepseek-ai/dsh@${DSH_VERSION}" pnpm \
  && npm cache clean --force \
  && dsh --version
 
