@@ -14,7 +14,7 @@ RUN npm install -g "@deepseek-ai/dsh@${DSH_VERSION}" pnpm \
  && npm cache clean --force \
  && dsh --version
 
-RUN dsh plugin --profile web add dsh-searxng
+RUN dsh plugin --profile web allow-version dsh-searxng@0.4.0 --dsh-version 0.3.0-rc.4 --accept-risk
 
 # Preserve the base image's home dotfiles so the /home/node mount can
 # restore them onto a fresh volume (the mount hides the image's /home/node).
