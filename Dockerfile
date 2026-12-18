@@ -14,8 +14,6 @@ RUN npm install -g "@deepseek-ai/dsh@${DSH_VERSION}" pnpm \
  && npm cache clean --force \
  && dsh --version
 
-RUN dsh plugin --profile web allow-version dsh-searxng@0.4.0 --dsh-version 0.3.0-rc.4 --accept-risk
-
 # Preserve the base image's home dotfiles so the /home/node mount can
 # restore them onto a fresh volume (the mount hides the image's /home/node).
 RUN cp -a /home/node/. /etc/skel/
@@ -46,9 +44,11 @@ ENV DSH_HOME=/data \
 
 # dsh uses its invoking directory as the default workspace root.
 WORKDIR /workspace
-
-RUN mkdir -p /data /workspace && chown -R node:node /data /workspace
 USER node
+RUN mkdir -p /data /workspace && chown -R node:node /data /workspace
+RUN mkdir -p /opt/dsh-seed && dsh plugin --profile web allow-version dsh-searxng@0.4.0 --dsh-version 0.3.0-rc.4 --accept-risk \
+ && dsh plugin --profile web add dsh-searxng@0.4.0   # (with HOME=/tmp/build-home, DSH_HOME=/opt/dsh-seed)
+
 
 EXPOSE 3080
 
