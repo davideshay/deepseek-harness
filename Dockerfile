@@ -46,8 +46,6 @@ ENV DSH_HOME=/data \
 WORKDIR /workspace
 USER node
 RUN mkdir -p /data /workspace && chown -R node:node /data /workspace
-RUN mkdir -p /opt/dsh-seed && dsh plugin --profile web allow-version dsh-searxng@0.4.0 --dsh-version 0.3.0-rc.4 --accept-risk \
- && dsh plugin --profile web add dsh-searxng@0.4.0   # (with HOME=/tmp/build-home, DSH_HOME=/opt/dsh-seed)
 
 
 EXPOSE 3080
